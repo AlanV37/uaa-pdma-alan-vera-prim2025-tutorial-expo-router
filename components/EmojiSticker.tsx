@@ -11,7 +11,6 @@ type Props = {
 export default function EmojiSticker({ imageSize, stickerSource }: Props) {
   const scaleImage = useSharedValue(imageSize);
 
-  // change the values for positioning the image
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
 
@@ -34,12 +33,12 @@ const containerStyle = useAnimatedStyle(() => {
 });
 
   const doubleTap = Gesture.Tap()
-  .numberOfTaps(1)
+  .numberOfTaps(2)
   .onStart(() => {
-    if (scaleImage.value !== imageSize * 4) {
-      scaleImage.value = scaleImage.value * 4;
+    if (scaleImage.value !== imageSize * 2) {
+      scaleImage.value = scaleImage.value * 2;
     } else {
-      scaleImage.value = Math.round(scaleImage.value / 4);
+      scaleImage.value = Math.round(scaleImage.value / 2);
     }
   });
   const imageStyle = useAnimatedStyle(() => {
@@ -48,6 +47,7 @@ const containerStyle = useAnimatedStyle(() => {
     height: withSpring(scaleImage.value),
   };
 });
+
   return (
     <GestureDetector gesture={drag}>
       <Animated.View style={[containerStyle, { top: -350 }]}>

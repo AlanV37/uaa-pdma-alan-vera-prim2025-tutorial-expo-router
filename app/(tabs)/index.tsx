@@ -73,7 +73,7 @@ export default function Index() {
       ) : (
         <View style={styles.footerContainer}>
           <Button label="Choose a photo" theme="primary" onPress={pickImageAsync} />
-          <Button label="Use this photo" />
+          <Button label="Use this photo" onPress={() => setShowAppOptions(true)} />
         </View>
       )}
       <EmojiPicker isVisible={isModalVisible} onClose={onModalClose}>
